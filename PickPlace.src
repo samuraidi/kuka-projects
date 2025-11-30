@@ -1,0 +1,29 @@
+&ACCESS RVO1
+&COMMENT 
+DEF PickPlace()
+
+  ; Tool & Base - simulstion
+  $TOOL = TOOL_DATA[1]
+  $BASE = BASE_DATA[1]
+  
+   PTP HOME
+   
+   FOR i = 1 TO 3
+   
+      PTP P_PICK_APPROACH
+      LIN P_PICK
+      $OUT[1] = TRUE
+      WAIT SEC 0.2
+      LIN P_PICK_APPROACH
+   
+      PTP P_PLACE_APPROACH
+      LIN P_PLACE
+      $OUT[1] = FALSE
+      WAIT SEC 0.2
+      LIN P_PLACE_APPROACH
+   
+   ENDFOR
+   
+   PTP HOME 
+
+END
